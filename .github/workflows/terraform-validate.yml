@@ -23,6 +23,11 @@ jobs:
         with:
           terraform_version: 1.8.4
 
+      - name: Azure Login
+        uses: azure/login@v2
+        with:
+          creds: ${{ secrets.AZURE_CREDENTIALS }}
+
       - name: Check variables.tf
         run: |
           if [ ! -f variables.tf ]; then
